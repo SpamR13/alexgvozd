@@ -1,0 +1,371 @@
+/* Глобальные стили */
+:root {
+    --primary: #e74c3c; /* Яркий красный для энергии и силы */
+    --primary-dark: #c0392b; /* Темный оттенок основного */
+    --accent: #f39c12; /* Ярко-оранжевый для акцентов */
+    --text-light: #ecf0f1; /* Светлый текст */
+    --text-dark: #2c3e50; /* Темный текст для контента */
+    --bg-dark: #1a1a1a; /* Темный фон */
+    --bg-darker: #111111; /* Еще более темный фон */
+    --card-bg: #2c2c2c; /* Фон карточек */
+    --border-radius: 12px; /* Единый радиус для современного вида */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Плавные анимации */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--text-light);
+    background: url('image/fon.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Контейнер */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Герой-секция */
+.hero {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.8), rgba(0, 0, 0, 0.9)),
+                url('image/fon.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--text-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.logo-container {
+    margin-bottom: 20px;
+}
+
+.logo {
+    width: 200px;
+    height: 100px;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.6) 100%);
+    pointer-events: none;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    letter-spacing: -1px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero p {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    margin-bottom: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 32px;
+    margin: 0 10px;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    min-width: 200px;
+}
+
+.primary {
+    background: var(--primary);
+    color: var(--text-light);
+    box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+}
+
+.primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(231, 76, 60, 0.4);
+}
+
+.secondary {
+    background: transparent;
+    color: var(--text-light);
+    border: 2px solid var(--accent);
+    box-shadow: 0 8px 20px rgba(243, 156, 18, 0.2);
+}
+
+.secondary:hover {
+    background: rgba(243, 156, 18, 0.1);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(243, 156, 18, 0.3);
+}
+
+/* Блоки с преимуществами и инструкциями */
+.benefits, .howto {
+    padding: 100px 0;
+    background: rgba(0, 0, 0, 0.7);
+    position: relative;
+}
+
+.benefits::before, .howto::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+
+.benefits h2, .howto h2 {
+    text-align: center;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 60px;
+    color: var(--accent);
+    text-shadow: 0 2px 10px rgba(243, 156, 18, 0.2);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 35px 25px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    color: var(--text-light);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: #333;
+    border-color: var(--primary);
+    box-shadow: 0 20px 40px rgba(231, 76, 60, 0.2);
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+ol {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.2em;
+    text-align: left;
+}
+
+ol li {
+    margin-bottom: 25px;
+    padding-left: 20px;
+    position: relative;
+}
+
+ol li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* Карусель */
+.carousel {
+    position: relative;
+    max-width: 1100px;
+    margin: 80px auto;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+    height: 700px;
+}
+
+.carousel-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-item {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.carousel-item.active {
+    opacity: 1;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    font-size: 24px;
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.carousel-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev {
+    left: 20px;
+}
+
+.next {
+    right: 20px;
+}
+
+/* Футер */
+footer {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 40px 0;
+    text-align: center;
+    color: #95a5a6;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 3rem;
+        line-height: 1.2;
+    }
+    .hero p {
+        font-size: 1.1rem;
+        padding: 0 20px;
+    }
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    .btn {
+        margin: 10px 0;
+        min-width: 250px;
+    }
+    .benefits, .howto {
+        padding: 60px 0;
+    }
+    .carousel {
+        height: 400px;
+        margin: 40px auto;
+    }
+}
+
+/* Блок постов */
+.posts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.post-card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition);
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: block;
+}
+
+.post-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(231, 76, 60, 0.2);
+}
+
+.post-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.post-content {
+    padding: 25px;
+}
+
+.post-content h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.post-content p {
+    color: #bdc3c7;
+    line-height: 1.5;
+}
